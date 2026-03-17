@@ -1,0 +1,186 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <!-- Title -->
+    <mxCell id="title" value="Tokio Runtime — High-Level Architecture" style="text;fontSize=20;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="120" y="10" width="560" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- User Code Layer -->
+    <mxCell id="user-layer" value="User Code Layer" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#888888;" vertex="1" parent="1">
+      <mxGeometry x="40" y="50" width="140" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="user-spawn" value="tokio::spawn()" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="75" width="120" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="user-select" value="select! / join!" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="180" y="75" width="110" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="user-io" value="TcpStream / UdpSocket" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="310" y="75" width="150" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="user-time" value="sleep() / timeout()" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="480" y="75" width="130" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="user-sync" value="mpsc / Mutex" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="630" y="75" width="110" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Runtime Handle -->
+    <mxCell id="handle-box" value="Runtime Handle" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="250" y="145" width="300" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-handle1" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="user-spawn" target="handle-box">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-handle2" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="user-io" target="handle-box">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-user-handle3" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="user-time" target="handle-box">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Scheduler Layer -->
+    <mxCell id="sched-label" value="Scheduler Layer" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#888888;" vertex="1" parent="1">
+      <mxGeometry x="40" y="210" width="140" height="20" as="geometry"/>
+    </mxCell>
+    
+    <!-- Multi-thread scheduler -->
+    <mxCell id="mt-sched" value="" style="rounded=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="235" width="460" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="mt-label" value="Multi-Thread Scheduler (work-stealing)" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="238" width="300" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="worker1" value="Worker 1&#xa;Local Queue&#xa;(256 slots)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="55" y="265" width="95" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="worker2" value="Worker 2&#xa;Local Queue&#xa;(256 slots)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="160" y="265" width="95" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="workerN" value="Worker N&#xa;Local Queue&#xa;(256 slots)" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="265" y="265" width="95" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="inject-q" value="Global Inject&#xa;Queue" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="380" y="265" width="100" height="55" as="geometry"/>
+    </mxCell>
+    <!-- Steal arrows -->
+    <mxCell id="steal1" value="steal" style="endArrow=classic;strokeColor=#cc0000;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker1" target="worker2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="steal2" value="steal" style="endArrow=classic;strokeColor=#cc0000;dashed=1;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="worker2" target="workerN">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="lifo-label" value="LIFO slot (hot path)" style="text;fontSize=9;fontStyle=2;align=center;fillColor=none;strokeColor=none;fontColor=#cc0000;" vertex="1" parent="1">
+      <mxGeometry x="55" y="325" width="300" height="15" as="geometry"/>
+    </mxCell>
+
+    <!-- Current-thread scheduler -->
+    <mxCell id="ct-sched" value="" style="rounded=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="520" y="235" width="230" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="ct-label" value="Current-Thread Scheduler" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="530" y="238" width="210" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="ct-queue" value="VecDeque&#xa;Task Queue" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="540" y="270" width="90" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ct-inject" value="Inject&#xa;Queue" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="645" y="270" width="90" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Handle to scheduler -->
+    <mxCell id="e-handle-mt" style="endArrow=classic;strokeColor=#d6b656;strokeWidth=2;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="handle-box" target="mt-sched">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-handle-ct" style="endArrow=classic;strokeColor=#d6b656;strokeWidth=2;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="handle-box" target="ct-sched">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Driver Layer -->
+    <mxCell id="driver-label" value="Driver Layer" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#888888;" vertex="1" parent="1">
+      <mxGeometry x="40" y="385" width="140" height="20" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="io-driver" value="I/O Driver&#xa;(mio: epoll / kqueue / IOCP)" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="410" width="200" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="timer-driver" value="Timer Driver&#xa;(Hierarchical Wheel)" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="260" y="410" width="180" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="signal-driver" value="Signal Driver&#xa;(Unix signals)" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="460" y="410" width="140" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Blocking Pool -->
+    <mxCell id="blocking-pool" value="Blocking Thread Pool&#xa;(spawn_blocking, fs ops)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="620" y="410" width="160" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Scheduler to drivers -->
+    <mxCell id="e-sched-io" style="endArrow=classic;strokeColor=#b85450;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mt-sched" target="io-driver">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-sched-timer" style="endArrow=classic;strokeColor=#b85450;exitX=0.6;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mt-sched" target="timer-driver">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-sched-signal" style="endArrow=classic;strokeColor=#b85450;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mt-sched" target="signal-driver">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-ct-blocking" style="endArrow=classic;strokeColor=#d6b656;exitX=0.8;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ct-sched" target="blocking-pool">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- OS Layer -->
+    <mxCell id="os-label" value="Operating System" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#888888;" vertex="1" parent="1">
+      <mxGeometry x="40" y="485" width="140" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-box" value="Linux epoll  |  macOS kqueue  |  Windows IOCP  |  io_uring (unstable)" style="rounded=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=11;fontStyle=2;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="510" width="500" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-threads" value="OS Threads (pthreads / Win32)" style="rounded=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=11;fontStyle=2;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="560" y="510" width="220" height="35" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e-io-os" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="io-driver" target="os-box">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-timer-os" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="timer-driver" target="os-box">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="e-blocking-os" style="endArrow=classic;strokeColor=#999999;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="blocking-pool" target="os-threads">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- Legend -->
+    <mxCell id="legend-title" value="Legend:" style="text;fontSize=10;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="40" y="560" width="50" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg1" value="" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="90" y="560" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg1t" value="User API" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="105" y="558" width="55" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg2" value="" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="165" y="560" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg2t" value="Task Queues" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="180" y="558" width="70" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg3" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="255" y="560" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg3t" value="Drivers" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="270" y="558" width="50" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg4" value="" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="325" y="560" width="12" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="leg4t" value="Inject Queues" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="340" y="558" width="80" height="15" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

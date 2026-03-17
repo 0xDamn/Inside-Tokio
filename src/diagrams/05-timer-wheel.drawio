@@ -1,0 +1,145 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <mxCell id="title" value="Hierarchical Timer Wheel" style="text;fontSize=18;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="180" y="10" width="440" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 0 -->
+    <mxCell id="l0-box" value="" style="rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="60" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-label" value="Level 0: 64 slots x 1ms = 64ms" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="62" width="250" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-s0" value="0" style="rounded=0;fillColor=#bbdefb;strokeColor=#6c8ebf;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="82" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-s1" value="1" style="rounded=0;fillColor=#bbdefb;strokeColor=#6c8ebf;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="67" y="82" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-s2" value="2" style="rounded=0;fillColor=#e3f2fd;strokeColor=#6c8ebf;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="89" y="82" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-s3" value="3" style="rounded=0;fillColor=#e3f2fd;strokeColor=#6c8ebf;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="111" y="82" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="135" y="85" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-cursor" value="↑ cursor" style="text;fontSize=9;fontStyle=1;align=center;fillColor=none;strokeColor=none;fontColor=#cc0000;" vertex="1" parent="1">
+      <mxGeometry x="33" y="114" width="45" height="12" as="geometry"/>
+    </mxCell>
+    <mxCell id="l0-fire" value="⚡ FIRE timers here" style="text;fontSize=9;fontStyle=1;align=right;fillColor=none;strokeColor=none;fontColor=#cc0000;" vertex="1" parent="1">
+      <mxGeometry x="550" y="66" width="200" height="14" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 1 -->
+    <mxCell id="l1-box" value="" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="135" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-label" value="Level 1: 64 slots x 64ms ≈ 4 seconds" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="137" width="280" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-s0" value="0" style="rounded=0;fillColor=#c8e6c9;strokeColor=#82b366;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="157" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-s1" value="1" style="rounded=0;fillColor=#c8e6c9;strokeColor=#82b366;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="67" y="157" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-s2" value="2" style="rounded=0;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="89" y="157" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="113" y="160" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="l1-cascade" value="cascade down →" style="text;fontSize=9;fontStyle=2;align=right;fillColor=none;strokeColor=none;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="570" y="141" width="180" height="14" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 2 -->
+    <mxCell id="l2-box" value="" style="rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="210" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2-label" value="Level 2: 64 slots x 4s ≈ 4 minutes" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="212" width="280" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2-s0" value="0" style="rounded=0;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="232" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2-s1" value="1" style="rounded=0;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="67" y="232" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l2-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="91" y="235" width="30" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 3 -->
+    <mxCell id="l3-box" value="" style="rounded=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="285" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3-label" value="Level 3: 64 slots x 4min ≈ 4 hours" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="287" width="280" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3-s0" value="0" style="rounded=0;fillColor=#ffcdd2;strokeColor=#b85450;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="307" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l3-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="69" y="310" width="30" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 4 -->
+    <mxCell id="l4-box" value="" style="rounded=0;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="360" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4-label" value="Level 4: 64 slots x 4h ≈ 11 days" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="362" width="280" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4-s0" value="0" style="rounded=0;fillColor=#e1bee7;strokeColor=#9673a6;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="382" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l4-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="69" y="385" width="30" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- Level 5 -->
+    <mxCell id="l5-box" value="" style="rounded=0;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="435" width="720" height="65" as="geometry"/>
+    </mxCell>
+    <mxCell id="l5-label" value="Level 5: 64 slots x 11d ≈ 2 years" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="437" width="280" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="l5-s0" value="0" style="rounded=0;fillColor=#eeeeee;strokeColor=#666666;fontSize=8;" vertex="1" parent="1">
+      <mxGeometry x="45" y="457" width="20" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="l5-dots" value="..." style="text;fontSize=11;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="69" y="460" width="30" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- Cascade arrows -->
+    <mxCell id="c1" value="" style="endArrow=classic;strokeColor=#cc6600;strokeWidth=2;exitX=1;exitY=0.7;entryX=1;entryY=0.3;" edge="1" parent="1" source="l1-box" target="l0-box">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="780" y="175"/>
+          <mxPoint x="780" y="80"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="c1-label" value="cascade" style="text;fontSize=9;fontStyle=2;align=center;fillColor=none;strokeColor=none;fontColor=#cc6600;rotation=-90;" vertex="1" parent="1">
+      <mxGeometry x="770" y="115" width="50" height="14" as="geometry"/>
+    </mxCell>
+
+    <!-- How it works -->
+    <mxCell id="how-box" value="" style="rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="515" width="720" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="how-title" value="How It Works" style="text;fontSize=12;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="518" width="120" height="16" as="geometry"/>
+    </mxCell>
+    <mxCell id="how-text" value="1. Insert: Timer placed at appropriate level based on deadline distance (e.g. 50ms → Level 0, 2s → Level 1)&#xa;2. Advance: As time progresses, cursor moves through Level 0 slots, firing expired timers&#xa;3. Cascade: When Level 0 completes a full rotation, entries from Level 1 slot cascade DOWN to Level 0&#xa;4. Each slot stores a linked list of TimerEntry nodes. Slot index = (deadline &gt;&gt; level_shift) &amp; 0x3F" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="537" width="700" height="52" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,56 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Question 1 -->
+    <mxCell id="2" value="Need to send a single value?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="180" y="10" width="200" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="→ oneshot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="440" y="25" width="120" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="Yes" style="endArrow=classic;strokeColor=#82b366;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Question 2 -->
+    <mxCell id="5" value="Multiple consumers see&#xa;every message?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="180" y="95" width="200" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="→ broadcast" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="440" y="110" width="120" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="7" value="Yes" style="endArrow=classic;strokeColor=#82b366;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Question 3 -->
+    <mxCell id="8" value="Only the latest state?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="180" y="180" width="200" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="9" value="→ watch" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="440" y="195" width="120" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="Yes" style="endArrow=classic;strokeColor=#82b366;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="8" target="9">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Fallback -->
+    <mxCell id="11" value="Distribute work to&#xa;single consumer?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="180" y="265" width="200" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="12" value="→ mpsc&#xa;(bounded / unbounded)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="425" y="275" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="13" value="Yes" style="endArrow=classic;strokeColor=#82b366;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="11" target="12">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- No arrows down -->
+    <mxCell id="20" value="No" style="endArrow=classic;strokeColor=#b85450;fontSize=10;fontStyle=1;" edge="1" parent="1" source="2" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" value="No" style="endArrow=classic;strokeColor=#b85450;fontSize=10;fontStyle=1;" edge="1" parent="1" source="5" target="8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" value="No" style="endArrow=classic;strokeColor=#b85450;fontSize=10;fontStyle=1;" edge="1" parent="1" source="8" target="11">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

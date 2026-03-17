@@ -1,0 +1,101 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Level 5 -->
+    <mxCell id="2" value="Level 5  —  64 slots × ~12 days" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="10" width="520" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Level 4 -->
+    <mxCell id="3" value="Level 4  —  64 slots × ~4 hours" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="55" width="520" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Level 3 -->
+    <mxCell id="4" value="Level 3  —  64 slots × ~4 minutes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="100" width="520" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Level 2 -->
+    <mxCell id="5" value="Level 2  —  64 slots × ~4 seconds" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="145" width="520" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Level 1 -->
+    <mxCell id="6" value="Level 1  —  64 slots × 64ms" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="40" y="190" width="520" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Level 0 (detailed) -->
+    <mxCell id="7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="40" y="240" width="520" height="45" as="geometry"/>
+    </mxCell>
+    <!-- Level 0 label -->
+    <mxCell id="8" value="Level 0  —  64 slots × 1ms" style="text;fontSize=11;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="290" width="200" height="20" as="geometry"/>
+    </mxCell>
+    <!-- Individual slots in Level 0 -->
+    <mxCell id="9" value="0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="40" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="75" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="11" value="2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="110" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="12" value="3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="145" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="13" value="..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="180" y="240" width="40" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="14" value="62" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="490" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="15" value="63" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="525" y="240" width="35" height="45" as="geometry"/>
+    </mxCell>
+    <!-- Cursor arrow -->
+    <mxCell id="16" value="cursor" style="text;fontSize=10;fontStyle=2;align=center;" vertex="1" parent="1">
+      <mxGeometry x="65" y="310" width="50" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="17" style="endArrow=classic;strokeColor=#b85450;fontStyle=1;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="90" y="308" as="sourcePoint"/>
+        <mxPoint x="90" y="288" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <!-- Cascade arrows -->
+    <mxCell id="20" value="cascade" style="endArrow=classic;strokeColor=#999;fontSize=9;fontStyle=2;entryX=0.9;entryY=1;exitX=0.9;exitY=0;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="510" y="240" as="sourcePoint"/>
+        <mxPoint x="510" y="222" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="21" value="cascade" style="endArrow=classic;strokeColor=#999;fontSize=9;fontStyle=2;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="510" y="190" as="sourcePoint"/>
+        <mxPoint x="510" y="177" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="22" value="cascade" style="endArrow=classic;strokeColor=#999;fontSize=9;fontStyle=2;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="510" y="145" as="sourcePoint"/>
+        <mxPoint x="510" y="132" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="23" value="cascade" style="endArrow=classic;strokeColor=#999;fontSize=9;fontStyle=2;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="510" y="100" as="sourcePoint"/>
+        <mxPoint x="510" y="87" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="24" value="cascade" style="endArrow=classic;strokeColor=#999;fontSize=9;fontStyle=2;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="510" y="55" as="sourcePoint"/>
+        <mxPoint x="510" y="42" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+    <!-- Time flows label -->
+    <mxCell id="25" value="◄── time flows this way ──►" style="text;fontSize=10;fontStyle=2;align=center;" vertex="1" parent="1">
+      <mxGeometry x="190" y="310" width="200" height="15" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

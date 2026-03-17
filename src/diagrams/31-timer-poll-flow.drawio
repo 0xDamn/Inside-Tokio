@@ -1,0 +1,69 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="2" value="poll(now)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="230" y="10" width="120" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="While pending entries → return them" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="160" y="65" width="260" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="Find next expiration across all levels&#xa;(using occupied bit fields)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="155" y="120" width="270" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Decision -->
+    <mxCell id="5" value="expiration.deadline&#xa;&lt;= now?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="215" y="185" width="150" height="60" as="geometry"/>
+    </mxCell>
+    <!-- Yes: process -->
+    <mxCell id="6" value="process_expiration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="270" width="200" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="7" value="Take all entries from expiring slot" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="40" y="310" width="200" height="28" as="geometry"/>
+    </mxCell>
+    <!-- Level 0 -->
+    <mxCell id="8" value="Level 0: expired&#xa;→ move to pending list" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="20" y="355" width="150" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Level > 0 -->
+    <mxCell id="9" value="Level &gt; 0: cascade&#xa;→ recompute level, reinsert" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="185" y="355" width="180" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="Update elapsed&#xa;Loop (check more)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="70" y="410" width="150" height="35" as="geometry"/>
+    </mxCell>
+    <!-- No: done -->
+    <mxCell id="11" value="No more expirations before now&#xa;Update elapsed to now&#xa;Return pending entries one at a time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="260" width="220" height="55" as="geometry"/>
+    </mxCell>
+    <!-- Arrows -->
+    <mxCell id="20" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="4" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" value="Yes" style="endArrow=classic;strokeColor=#82b366;fontSize=10;fontStyle=1;exitX=0;exitY=0.5;entryX=1;entryY=0;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" value="No" style="endArrow=classic;strokeColor=#b85450;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="5" target="11">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="6" target="7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Loop arrow -->
+    <mxCell id="26" style="endArrow=classic;strokeColor=#9673a6;dashed=1;curved=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="10" target="4">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="10" y="427"/>
+          <mxPoint x="10" y="140"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,39 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- User API Layer -->
+    <mxCell id="2" value="User API&#xa;tokio::spawn(), tokio::time::sleep(), TcpStream, ..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="520" height="60" as="geometry"/>
+    </mxCell>
+    <!-- Runtime Handle Layer -->
+    <mxCell id="3" value="Runtime Handle&#xa;Handle { inner: scheduler::Handle }&#xa;Cloneable reference to the runtime for spawning tasks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="100" width="520" height="70" as="geometry"/>
+    </mxCell>
+    <!-- Scheduler Layer -->
+    <mxCell id="4" value="Scheduler&#xa;CurrentThread  OR  MultiThread&#xa;Owns the task queues and drives task execution" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="170" width="520" height="70" as="geometry"/>
+    </mxCell>
+    <!-- Driver Stack Layer -->
+    <mxCell id="5" value="Driver Stack&#xa;Time Driver → Signal Driver → I/O Driver&#xa;Each layer wraps the one below it" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="240" width="520" height="70" as="geometry"/>
+    </mxCell>
+    <!-- Operating System Layer -->
+    <mxCell id="6" value="Operating System&#xa;epoll / kqueue / IOCP  (via mio)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="310" width="520" height="60" as="geometry"/>
+    </mxCell>
+    <!-- Downward arrows -->
+    <mxCell id="7" style="endArrow=classic;startArrow=classic;edgeStyle=orthogonalEdgeStyle;strokeColor=#666666;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="8" style="endArrow=classic;startArrow=classic;edgeStyle=orthogonalEdgeStyle;strokeColor=#666666;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="9" style="endArrow=classic;startArrow=classic;edgeStyle=orthogonalEdgeStyle;strokeColor=#666666;" edge="1" parent="1" source="4" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" style="endArrow=classic;startArrow=classic;edgeStyle=orthogonalEdgeStyle;strokeColor=#666666;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

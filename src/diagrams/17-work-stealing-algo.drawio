@@ -1,0 +1,60 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Start -->
+    <mxCell id="2" value="Worker needs a task" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="220" y="10" width="180" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Step 1 -->
+    <mxCell id="3" value="1. Check LIFO slot&#xa;(cache locality win)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="220" y="65" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Step 2 -->
+    <mxCell id="4" value="2. Pop from local queue (FIFO)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="220" y="125" width="180" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Step 3 -->
+    <mxCell id="5" value="3. Every global_queue_interval ticks:&#xa;Check global inject queue first&#xa;(proportional batch)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="200" y="180" width="220" height="50" as="geometry"/>
+    </mxCell>
+    <!-- Step 4 -->
+    <mxCell id="6" value="4. Steal from random worker&#xa;Pick random index, try each&#xa;Steal half their local queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="200" y="250" width="220" height="50" as="geometry"/>
+    </mxCell>
+    <!-- Step 5 -->
+    <mxCell id="7" value="5. Check global inject queue&#xa;(fallback)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="220" y="320" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Step 6 -->
+    <mxCell id="8" value="6. Park (sleep)&#xa;until notified" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="220" y="380" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <!-- "Task found? Run it" labels on right -->
+    <mxCell id="9" value="Task found? → Run it" style="text;fontSize=10;fontStyle=2;align=left;fillColor=#d5e8d4;strokeColor=none;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="430" y="72" width="130" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="Task found? → Run it" style="text;fontSize=10;fontStyle=2;align=left;fillColor=#d5e8d4;strokeColor=none;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="430" y="130" width="130" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Arrows -->
+    <mxCell id="20" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="4" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="6" target="7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="7" target="8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,56 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Shared State outer -->
+    <mxCell id="2" value="Shared State" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333;fontSize=14;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="660" height="380" as="geometry"/>
+    </mxCell>
+    <!-- Inject Queue -->
+    <mxCell id="3" value="Inject Queue&#xa;(global)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="130" height="50" as="geometry"/>
+    </mxCell>
+    <!-- Idle Management -->
+    <mxCell id="4" value="Idle&#xa;Management" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="200" y="40" width="130" height="50" as="geometry"/>
+    </mxCell>
+    <!-- OwnedTasks -->
+    <mxCell id="5" value="OwnedTasks&#xa;(all active tasks)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="360" y="40" width="180" height="50" as="geometry"/>
+    </mxCell>
+    <!-- Worker Threads container -->
+    <mxCell id="6" value="Worker Threads" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;verticalAlign=top;align=center;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="110" width="620" height="260" as="geometry"/>
+    </mxCell>
+    <!-- Worker 0 -->
+    <mxCell id="10" value="Worker 0&#xa;&#xa;LIFO slot&#xa;&#xa;Local Q [256]&#xa;&#xa;Parker&#xa;Stats" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="145" width="120" height="150" as="geometry"/>
+    </mxCell>
+    <!-- Worker 1 -->
+    <mxCell id="11" value="Worker 1&#xa;&#xa;LIFO slot&#xa;&#xa;Local Q [256]&#xa;&#xa;Parker&#xa;Stats" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="200" y="145" width="120" height="150" as="geometry"/>
+    </mxCell>
+    <!-- Worker 2 -->
+    <mxCell id="12" value="Worker 2&#xa;&#xa;LIFO slot&#xa;&#xa;Local Q [256]&#xa;&#xa;Parker&#xa;Stats" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="340" y="145" width="120" height="150" as="geometry"/>
+    </mxCell>
+    <!-- Worker 3 -->
+    <mxCell id="13" value="Worker 3&#xa;&#xa;LIFO slot&#xa;&#xa;Local Q [256]&#xa;&#xa;Parker&#xa;Stats" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="480" y="145" width="120" height="150" as="geometry"/>
+    </mxCell>
+    <!-- Steal arrows -->
+    <mxCell id="20" value="steal" style="endArrow=classic;startArrow=classic;strokeColor=#b85450;fontSize=9;fontStyle=2;" edge="1" parent="1" source="10" target="11">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" value="steal" style="endArrow=classic;startArrow=classic;strokeColor=#b85450;fontSize=9;fontStyle=2;" edge="1" parent="1" source="11" target="12">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" value="steal" style="endArrow=classic;startArrow=classic;strokeColor=#b85450;fontSize=9;fontStyle=2;" edge="1" parent="1" source="12" target="13">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Inject to workers arrow -->
+    <mxCell id="23" style="endArrow=classic;strokeColor=#b85450;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="3" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

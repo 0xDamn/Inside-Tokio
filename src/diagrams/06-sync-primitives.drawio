@@ -1,0 +1,293 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <mxCell id="title" value="Tokio Synchronization Primitives" style="text;fontSize=18;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="150" y="10" width="500" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- Channel types header -->
+    <mxCell id="ch-header" value="Channel Types" style="text;fontSize=14;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="40" y="48" width="150" height="20" as="geometry"/>
+    </mxCell>
+
+    <!-- mpsc -->
+    <mxCell id="mpsc-box" value="" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="75" width="170" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-title" value="mpsc (bounded/unbounded)" style="text;fontSize=10;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="45" y="78" width="160" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-p1" value="Tx" style="ellipse;fillColor=#bbdefb;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="52" y="100" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-p2" value="Tx" style="ellipse;fillColor=#bbdefb;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="52" y="130" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-p3" value="Tx" style="ellipse;fillColor=#bbdefb;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="52" y="160" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-buf" value="buffer" style="rounded=0;fillColor=#e3f2fd;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="105" y="110" width="45" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-rx" value="Rx" style="ellipse;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="170" y="125" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-e1" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="mpsc-p1" target="mpsc-buf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-e2" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mpsc-p2" target="mpsc-buf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-e3" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="mpsc-p3" target="mpsc-buf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="mpsc-e4" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="mpsc-buf" target="mpsc-rx">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- oneshot -->
+    <mxCell id="os-box" value="" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="230" y="75" width="150" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-title" value="oneshot" style="text;fontSize=10;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="235" y="78" width="140" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-tx" value="Sender" style="ellipse;fillColor=#c8e6c9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="245" y="115" width="50" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-val" value="1 value" style="rounded=0;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="305" y="118" width="40" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-rx" value="Receiver" style="ellipse;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="355" y="115" width="55" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-e1" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="os-tx" target="os-val">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-e2" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="os-val" target="os-rx">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="os-note" value="Single value, single use" style="text;fontSize=8;fontStyle=2;align=center;fillColor=none;strokeColor=none;fontColor=#888;" vertex="1" parent="1">
+      <mxGeometry x="240" y="155" width="130" height="12" as="geometry"/>
+    </mxCell>
+
+    <!-- broadcast -->
+    <mxCell id="bc-box" value="" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="400" y="75" width="170" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-title" value="broadcast" style="text;fontSize=10;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="405" y="78" width="160" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-tx" value="Tx" style="ellipse;fillColor=#fff9c4;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="415" y="120" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-buf" value="ring&#xa;buffer" style="rounded=0;fillColor=#fffde7;strokeColor=#d6b656;fontSize=8;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="463" y="105" width="40" height="55" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-rx1" value="Rx" style="ellipse;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="525" y="100" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-rx2" value="Rx" style="ellipse;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="525" y="130" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-rx3" value="Rx" style="ellipse;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="525" y="160" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-e1" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bc-tx" target="bc-buf">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-e2" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="bc-buf" target="bc-rx1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-e3" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="bc-buf" target="bc-rx2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="bc-e4" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="1" source="bc-buf" target="bc-rx3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <!-- watch -->
+    <mxCell id="wt-box" value="" style="rounded=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="590" y="75" width="170" height="120" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-title" value="watch" style="text;fontSize=10;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="595" y="78" width="160" height="14" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-tx" value="Tx" style="ellipse;fillColor=#e1bee7;strokeColor=#9673a6;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="605" y="120" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-val" value="latest&#xa;value" style="rounded=0;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=8;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="655" y="112" width="40" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-rx1" value="Rx" style="ellipse;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="715" y="105" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-rx2" value="Rx" style="ellipse;fillColor=#e8f5e9;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="715" y="140" width="30" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-e1" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="wt-tx" target="wt-val">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-e2" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="wt-val" target="wt-rx1">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-e3" style="endArrow=classic;strokeColor=#666;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="1" source="wt-val" target="wt-rx2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="wt-note" value="Only latest value kept" style="text;fontSize=8;fontStyle=2;align=center;fillColor=none;strokeColor=none;fontColor=#888;" vertex="1" parent="1">
+      <mxGeometry x="600" y="168" width="150" height="12" as="geometry"/>
+    </mxCell>
+
+    <!-- Sync primitives header -->
+    <mxCell id="sync-header" value="Synchronization Primitives" style="text;fontSize=14;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="40" y="210" width="250" height="20" as="geometry"/>
+    </mxCell>
+
+    <!-- Mutex -->
+    <mxCell id="mutex-box" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="40" y="240" width="140" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="mutex-title" value="Mutex&lt;T&gt;" style="text;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="243" width="120" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="mutex-desc" value="• Async-aware lock&#xa;• Fairness via FIFO queue&#xa;• MutexGuard (Send)&#xa;• OwnedMutexGuard" style="text;fontSize=8;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="260" width="120" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- RwLock -->
+    <mxCell id="rwlock-box" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="200" y="240" width="140" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="rwlock-title" value="RwLock&lt;T&gt;" style="text;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="210" y="243" width="120" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="rwlock-desc" value="• Multiple readers OR&#xa;  one writer&#xa;• Write-preferring&#xa;• Mapped guards" style="text;fontSize=8;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="210" y="260" width="120" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Semaphore -->
+    <mxCell id="sem-box" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="360" y="240" width="140" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="sem-title" value="Semaphore" style="text;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="370" y="243" width="120" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="sem-desc" value="• N permits available&#xa;• acquire() / try_acquire()&#xa;• Underlying: BatchSemaphore&#xa;• Powers Mutex internally" style="text;fontSize=8;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="370" y="260" width="120" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Notify -->
+    <mxCell id="notify-box" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="520" y="240" width="140" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="notify-title" value="Notify" style="text;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="530" y="243" width="120" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="notify-desc" value="• Signal one/all waiters&#xa;• notify_one()&#xa;• notify_waiters()&#xa;• No data transferred" style="text;fontSize=8;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="530" y="260" width="120" height="50" as="geometry"/>
+    </mxCell>
+
+    <!-- Barrier -->
+    <mxCell id="barrier-box" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="680" y="240" width="100" height="95" as="geometry"/>
+    </mxCell>
+    <mxCell id="barrier-title" value="Barrier" style="text;fontSize=11;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="685" y="243" width="90" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="barrier-desc" value="• N tasks must&#xa;  arrive before&#xa;  any proceed" style="text;fontSize=8;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="685" y="262" width="90" height="40" as="geometry"/>
+    </mxCell>
+
+    <!-- Comparison table -->
+    <mxCell id="table-header" value="Channel Comparison" style="text;fontSize=14;fontStyle=1;align=left;fillColor=none;strokeColor=none;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="40" y="355" width="250" height="20" as="geometry"/>
+    </mxCell>
+
+    <!-- Table -->
+    <mxCell id="th1" value="Type" style="rounded=0;fillColor=#333333;fontColor=#ffffff;strokeColor=#333333;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="382" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="th2" value="Producers" style="rounded=0;fillColor=#333333;fontColor=#ffffff;strokeColor=#333333;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="140" y="382" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="th3" value="Consumers" style="rounded=0;fillColor=#333333;fontColor=#ffffff;strokeColor=#333333;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="230" y="382" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="th4" value="Buffering" style="rounded=0;fillColor=#333333;fontColor=#ffffff;strokeColor=#333333;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="320" y="382" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="th5" value="Use Case" style="rounded=0;fillColor=#333333;fontColor=#ffffff;strokeColor=#333333;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="420" y="382" width="200" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- mpsc row -->
+    <mxCell id="r1c1" value="mpsc" style="rounded=0;fillColor=#dae8fc;strokeColor=#cccccc;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="407" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r1c2" value="Many" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="140" y="407" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r1c3" value="One" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="230" y="407" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r1c4" value="Bounded/Unbounded" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="320" y="407" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r1c5" value="Work distribution, command queues" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="420" y="407" width="200" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- oneshot row -->
+    <mxCell id="r2c1" value="oneshot" style="rounded=0;fillColor=#d5e8d4;strokeColor=#cccccc;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="432" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r2c2" value="One" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="140" y="432" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r2c3" value="One" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="230" y="432" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r2c4" value="Single value" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="320" y="432" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r2c5" value="Request/response, completion signal" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="420" y="432" width="200" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- broadcast row -->
+    <mxCell id="r3c1" value="broadcast" style="rounded=0;fillColor=#fff2cc;strokeColor=#cccccc;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="457" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r3c2" value="Many" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="140" y="457" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r3c3" value="Many" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="230" y="457" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r3c4" value="Ring buffer" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="320" y="457" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r3c5" value="Pub/sub, event fan-out" style="rounded=0;fillColor=#f5f5f5;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="420" y="457" width="200" height="25" as="geometry"/>
+    </mxCell>
+
+    <!-- watch row -->
+    <mxCell id="r4c1" value="watch" style="rounded=0;fillColor=#e1d5e7;strokeColor=#cccccc;fontSize=9;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="482" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r4c2" value="One" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="140" y="482" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r4c3" value="Many" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="230" y="482" width="90" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r4c4" value="Latest value only" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="320" y="482" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="r4c5" value="Config changes, state observation" style="rounded=0;fillColor=#ffffff;strokeColor=#cccccc;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="420" y="482" width="200" height="25" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,133 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <mxCell id="title" value="Task Lifecycle &amp; State Machine" style="text;fontSize=18;fontStyle=1;align=center;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="150" y="10" width="500" height="30" as="geometry"/>
+    </mxCell>
+
+    <!-- States -->
+    <mxCell id="spawned" value="SPAWNED&#xa;(Allocated on heap)" style="ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="310" y="55" width="160" height="55" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="notified" value="NOTIFIED&#xa;(In run queue)" style="ellipse;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="310" y="150" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="running" value="RUNNING&#xa;(Being polled)" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="310" y="255" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="idle" value="IDLE&#xa;(Awaiting wakeup)" style="ellipse;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="80" y="255" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="complete" value="COMPLETE&#xa;(Output ready)" style="ellipse;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="540" y="255" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="cancelled" value="CANCELLED" style="ellipse;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="540" y="150" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="terminal" value="TERMINAL&#xa;(Deallocated)" style="ellipse;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="310" y="380" width="160" height="55" as="geometry"/>
+    </mxCell>
+
+    <!-- Transitions -->
+    <mxCell id="e1" value="schedule()" style="endArrow=classic;strokeColor=#333333;fontSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="spawned" target="notified">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e2" value="transition_to_running()" style="endArrow=classic;strokeColor=#333333;fontSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="notified" target="running">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e3" value="Poll::Pending" style="endArrow=classic;strokeColor=#666666;fontSize=9;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="running" target="idle">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e4" value="wake() / wake_by_ref()" style="endArrow=classic;strokeColor=#cc6600;fontSize=9;curved=1;exitX=0.5;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="idle" target="notified">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="160" y="165"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e5" value="Poll::Ready" style="endArrow=classic;strokeColor=#333333;fontSize=9;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="running" target="complete">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="e6" value="abort()" style="endArrow=classic;strokeColor=#b85450;fontSize=9;exitX=1;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="running" target="cancelled">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="e6b" value="abort()" style="endArrow=classic;strokeColor=#b85450;fontSize=9;exitX=1;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="idle" target="cancelled">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="240" y="170"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e7" value="ref_count → 0" style="endArrow=classic;strokeColor=#9673a6;fontSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="complete" target="terminal">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="620" y="360"/>
+          <mxPoint x="500" y="380"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <mxCell id="e8" value="ref_count → 0" style="endArrow=classic;strokeColor=#9673a6;fontSize=9;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="cancelled" target="terminal">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="620" y="340"/>
+          <mxPoint x="520" y="370"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+
+    <!-- State bits info box -->
+    <mxCell id="bits-box" value="" style="rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="370" width="230" height="100" as="geometry"/>
+    </mxCell>
+    <mxCell id="bits-title" value="Atomic State Bits (u64)" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="375" width="200" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="bits-detail" value="RUNNING       = 0b0000_0001&#xa;COMPLETE      = 0b0000_0010&#xa;NOTIFIED      = 0b0000_0100&#xa;JOIN_INTEREST = 0b0000_1000&#xa;JOIN_WAKER    = 0b0001_0000&#xa;CANCELLED     = 0b0010_0000" style="text;fontSize=9;fontFamily=monospace;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="50" y="392" width="210" height="75" as="geometry"/>
+    </mxCell>
+
+    <!-- Ref count info -->
+    <mxCell id="ref-box" value="" style="rounded=1;fillColor=#f9f9f9;strokeColor=#cccccc;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="540" y="370" width="230" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-title" value="Reference Counting" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="550" y="375" width="200" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="ref-detail" value="Initial refs = 3:&#xa;  1. OwnedTasks list&#xa;  2. Notification (run queue)&#xa;  3. JoinHandle" style="text;fontSize=9;align=left;fillColor=none;strokeColor=none;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="550" y="392" width="210" height="45" as="geometry"/>
+    </mxCell>
+
+    <!-- Memory layout -->
+    <mxCell id="mem-box" value="" style="rounded=0;fillColor=#f0f7ff;strokeColor=#6c8ebf;strokeWidth=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="485" width="730" height="75" as="geometry"/>
+    </mxCell>
+    <mxCell id="mem-title" value="Task Memory Layout (Heap-Allocated Cell&lt;T,S&gt;)" style="text;fontSize=11;fontStyle=1;align=left;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="50" y="488" width="350" height="15" as="geometry"/>
+    </mxCell>
+    <mxCell id="mem-header" value="Header (hot)&#xa;state | vtable | queue_next" style="rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="55" y="510" width="200" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="mem-core" value="Core&lt;T, S&gt;&#xa;scheduler | stage (future|output) | task_id" style="rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="265" y="510" width="260" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="mem-trailer" value="Trailer (cold)&#xa;waker | owned_next | owned_prev" style="rounded=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="535" y="510" width="220" height="40" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

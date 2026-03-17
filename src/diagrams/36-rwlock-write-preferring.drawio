@@ -1,0 +1,49 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Time arrow -->
+    <mxCell id="2" value="Time →" style="text;fontSize=12;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="130" y="10" width="60" height="20" as="geometry"/>
+    </mxCell>
+    <!-- Labels -->
+    <mxCell id="3" value="Reader 1:" style="text;fontSize=11;fontStyle=1;align=right;" vertex="1" parent="1">
+      <mxGeometry x="20" y="40" width="80" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="Reader 2:" style="text;fontSize=11;fontStyle=1;align=right;" vertex="1" parent="1">
+      <mxGeometry x="20" y="75" width="80" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="5" value="Writer:" style="text;fontSize=11;fontStyle=1;align=right;" vertex="1" parent="1">
+      <mxGeometry x="20" y="110" width="80" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="Reader 3:" style="text;fontSize=11;fontStyle=1;align=right;" vertex="1" parent="1">
+      <mxGeometry x="20" y="145" width="80" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Reader 1 bar -->
+    <mxCell id="10" value="reading" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="110" y="40" width="180" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Reader 2 bar -->
+    <mxCell id="11" value="reading" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="110" y="75" width="180" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Writer waiting + writing -->
+    <mxCell id="12" value="waiting..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+      <mxGeometry x="180" y="110" width="110" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="13" value="writing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="290" y="110" width="130" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Reader 3 waiting + reading -->
+    <mxCell id="14" value="waiting..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=2;" vertex="1" parent="1">
+      <mxGeometry x="200" y="145" width="220" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="15" value="reading" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="420" y="145" width="130" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Annotation -->
+    <mxCell id="16" value="↑ blocked because writer is waiting" style="text;fontSize=10;fontStyle=2;align=left;fontColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="200" y="175" width="220" height="20" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

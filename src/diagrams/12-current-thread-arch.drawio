@@ -1,0 +1,46 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Outer box: CurrentThread -->
+    <mxCell id="2" value="CurrentThread" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#333;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="560" height="340" as="geometry"/>
+    </mxCell>
+    <!-- AtomicCell<Core> -->
+    <mxCell id="3" value="AtomicCell&lt;Core&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="40" y="45" width="200" height="220" as="geometry"/>
+    </mxCell>
+    <!-- VecDeque -->
+    <mxCell id="4" value="VecDeque&#xa;(tasks)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Driver -->
+    <mxCell id="5" value="Driver&#xa;(I/O + Timer)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="130" width="160" height="40" as="geometry"/>
+    </mxCell>
+    <!-- tick/metrics -->
+    <mxCell id="6" value="tick, metrics" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="180" width="160" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Notify -->
+    <mxCell id="7" value="Notify&#xa;&#xa;Wakes other block_on()&#xa;callers" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="310" y="50" width="180" height="80" as="geometry"/>
+    </mxCell>
+    <!-- Shared box -->
+    <mxCell id="8" value="Shared" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#b85450;fontSize=12;fontStyle=1;verticalAlign=top;align=center;dashed=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="280" width="520" height="60" as="geometry"/>
+    </mxCell>
+    <!-- inject -->
+    <mxCell id="9" value="inject: Inject&lt;..&gt;&#xa;(remote task queue)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="50" y="300" width="155" height="35" as="geometry"/>
+    </mxCell>
+    <!-- owned -->
+    <mxCell id="10" value="owned: OwnedTasks&#xa;(all live tasks)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="215" y="300" width="155" height="35" as="geometry"/>
+    </mxCell>
+    <!-- woken -->
+    <mxCell id="11" value="woken: AtomicBool&#xa;(wakeup signal)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="380" y="300" width="155" height="35" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,52 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Before cascade -->
+    <mxCell id="2" value="Before cascade (elapsed = 64ms)" style="text;fontSize=13;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="10" width="300" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Level 1, slot 1 -->
+    <mxCell id="3" value="Level 1, slot 1:" style="text;fontSize=11;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="110" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="Timer A&#xa;@70ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="155" y="35" width="70" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="5" value="Timer B&#xa;@90ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="235" y="35" width="70" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="Timer C&#xa;@120ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="315" y="35" width="70" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Level 0: empty -->
+    <mxCell id="7" value="Level 0:  [ empty ]" style="text;fontSize=11;fontStyle=2;align=left;fillColor=#f5f5f5;strokeColor=#ccc;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="80" width="350" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Arrow down -->
+    <mxCell id="8" value="cascade ▼" style="text;fontSize=12;fontStyle=1;align=center;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="200" y="120" width="100" height="25" as="geometry"/>
+    </mxCell>
+    <!-- After cascade -->
+    <mxCell id="9" value="After cascade:" style="text;fontSize=13;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="160" width="200" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Level 1 empty -->
+    <mxCell id="10" value="Level 1, slot 1:  [ empty ]" style="text;fontSize=11;fontStyle=2;align=left;fillColor=#f5f5f5;strokeColor=#ccc;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="190" width="350" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Level 0 with timers -->
+    <mxCell id="11" value="Level 0:" style="text;fontSize=11;fontStyle=1;align=left;" vertex="1" parent="1">
+      <mxGeometry x="40" y="230" width="60" height="20" as="geometry"/>
+    </mxCell>
+    <mxCell id="12" value="slot 6:&#xa;Timer A&#xa;(70 &amp; 63 = 6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="105" y="222" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="13" value="slot 26:&#xa;Timer B&#xa;(90 &amp; 63 = 26)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="220" y="222" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="14" value="slot 56:&#xa;Timer C&#xa;(120 &amp; 63 = 56)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="1">
+      <mxGeometry x="335" y="222" width="110" height="45" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

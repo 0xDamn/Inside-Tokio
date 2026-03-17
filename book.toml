@@ -1,0 +1,4 @@
+[book]
+title = "Inside Tokio: The Anatomy of Rust's Async Runtime"
+authors = ["Adrian Wang"]
+language = "en"

@@ -1,0 +1,72 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Thread A column -->
+    <mxCell id="2" value="Thread A: block_on(fut_a)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="10" width="220" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Thread B column -->
+    <mxCell id="3" value="Thread B: block_on(fut_b)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="340" y="10" width="220" height="35" as="geometry"/>
+    </mxCell>
+    <!-- A: Takes Core -->
+    <mxCell id="4" value="Takes Core ✓" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="65" width="180" height="30" as="geometry"/>
+    </mxCell>
+    <!-- B: Core unavailable -->
+    <mxCell id="5" value="Core unavailable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="65" width="180" height="30" as="geometry"/>
+    </mxCell>
+    <!-- A: Runs scheduler -->
+    <mxCell id="6" value="Runs scheduler loop,&#xa;polling fut_a + tasks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="110" width="180" height="80" as="geometry"/>
+    </mxCell>
+    <!-- B: Waits on Notify -->
+    <mxCell id="7" value="Waits on Notify&#xa;OR polls fut_b directly" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="110" width="180" height="80" as="geometry"/>
+    </mxCell>
+    <!-- A: fut_a completes -->
+    <mxCell id="8" value="fut_a completes&#xa;Returns Core to AtomicCell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="60" y="210" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Notify arrow A -> B -->
+    <mxCell id="9" value="Notifies waiters" style="endArrow=classic;strokeColor=#b85450;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;entryX=0;entryY=0;" edge="1" parent="1" source="8" target="10">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- B: Wakes up -->
+    <mxCell id="10" value="Wakes up" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="260" width="180" height="30" as="geometry"/>
+    </mxCell>
+    <!-- B: Takes Core -->
+    <mxCell id="11" value="Takes Core ✓&#xa;Runs scheduler loop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="360" y="305" width="180" height="40" as="geometry"/>
+    </mxCell>
+    <!-- Vertical arrows -->
+    <mxCell id="20" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="2" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="3" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="4" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="5" target="7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="6" target="8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="10" target="11">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- Timeline lines -->
+    <mxCell id="30" style="endArrow=none;dashed=1;strokeColor=#ccc;" edge="1" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="300" y="10" as="sourcePoint"/>
+        <mxPoint x="300" y="360" as="targetPoint"/>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,62 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Time 0ms -->
+    <mxCell id="2" value="Time 0ms: sleep(150ms)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="180" y="5" width="220" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="Create TimerEntry deadline=150&#xa;level_for(0,150): 150=0b10010110&#xa;sig bit=7 → Level 1, slot 2&#xa;Insert into Level 1, slot 2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;spacingLeft=6;" vertex="1" parent="1">
+      <mxGeometry x="160" y="42" width="260" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="Poll → Pending (waker stored)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="190" y="110" width="200" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Time 64ms -->
+    <mxCell id="5" value="Time 64ms: Level 0 completes rotation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="150" y="155" width="280" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="Process Level 1, slot 1 (64-127ms)&#xa;No entries in slot 1 → skip" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="170" y="190" width="240" height="35" as="geometry"/>
+    </mxCell>
+    <!-- Time 128ms -->
+    <mxCell id="7" value="Time 128ms: Level 0 completes another rotation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="130" y="245" width="320" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="8" value="Process Level 1, slot 2 (128-191ms)&#xa;Found our timer! Cascade:&#xa;deadline 150 &gt; 128 → not yet expired&#xa;Reinsert: level_for(128,150) = Level 0&#xa;slot = 150 &amp; 0x3F = 22 → Level 0, slot 22" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;spacingLeft=6;" vertex="1" parent="1">
+      <mxGeometry x="140" y="280" width="300" height="75" as="geometry"/>
+    </mxCell>
+    <!-- Time 150ms -->
+    <mxCell id="9" value="Time 150ms: Level 0, slot 22 fires" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="150" y="380" width="280" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="Timer moved to pending list&#xa;deadline 150 == 150 → expired!&#xa;Waker invoked → task resumes&#xa;sleep() returns Ready(())" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+      <mxGeometry x="160" y="415" width="260" height="65" as="geometry"/>
+    </mxCell>
+    <!-- Arrows -->
+    <mxCell id="20" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" style="endArrow=classic;strokeColor=#ccc;dashed=1;" edge="1" parent="1" source="4" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" style="endArrow=classic;strokeColor=#ccc;dashed=1;" edge="1" parent="1" source="6" target="7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="7" target="8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="26" style="endArrow=classic;strokeColor=#ccc;dashed=1;" edge="1" parent="1" source="8" target="9">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="27" style="endArrow=classic;strokeColor=#999;" edge="1" parent="1" source="9" target="10">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

@@ -1,0 +1,27 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- epoll (Linux) -->
+    <mxCell id="2" value="epoll (Linux)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="260" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="epoll_create1() → fd&#xa;epoll_ctl(fd, EPOLL_CTL_ADD, ...)&#xa;epoll_wait(fd, events, ...) ← blocks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=none;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=5;" vertex="1" parent="1">
+      <mxGeometry x="30" y="40" width="240" height="70" as="geometry"/>
+    </mxCell>
+    <!-- kqueue (macOS) -->
+    <mxCell id="4" value="kqueue (macOS / BSD)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="300" y="10" width="260" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="5" value="kqueue() → fd&#xa;kevent(fd, changelist, ...)&#xa;  ← blocks here" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=none;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=5;" vertex="1" parent="1">
+      <mxGeometry x="310" y="40" width="240" height="70" as="geometry"/>
+    </mxCell>
+    <!-- IOCP (Windows) -->
+    <mxCell id="6" value="IOCP (Windows)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="140" y="140" width="300" height="110" as="geometry"/>
+    </mxCell>
+    <mxCell id="7" value="CreateIoCompletionPort(handle, ...)&#xa;GetQueuedCompletionStatusEx(...)&#xa;  ← blocks here" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=none;fontSize=10;fontFamily=Courier New;align=left;spacingLeft=5;" vertex="1" parent="1">
+      <mxGeometry x="150" y="170" width="280" height="70" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

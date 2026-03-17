@@ -1,0 +1,28 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Application Code -->
+    <mxCell id="2" value="Application Code&#xa;&#xa;socket.read()&#xa;.await" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="20" y="30" width="150" height="90" as="geometry"/>
+    </mxCell>
+    <!-- Tokio Runtime -->
+    <mxCell id="3" value="Tokio Runtime&#xa;&#xa;I/O Driver&#xa;(Reactor)&#xa;&#xa;Wakes task&#xa;when ready" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="220" y="20" width="160" height="110" as="geometry"/>
+    </mxCell>
+    <!-- Operating System -->
+    <mxCell id="4" value="Operating System&#xa;&#xa;epoll / kqueue&#xa;/ IOCP&#xa;&#xa;Notifies ready&#xa;file descriptors" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=0;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="430" y="20" width="160" height="110" as="geometry"/>
+    </mxCell>
+    <!-- Arrows -->
+    <mxCell id="5" style="endArrow=classic;strokeColor=#333;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" style="endArrow=classic;strokeColor=#333;exitX=0;exitY=0.7;entryX=1;entryY=0.7;" edge="1" parent="1" source="3" target="2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="7" style="endArrow=classic;startArrow=classic;strokeColor=#333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

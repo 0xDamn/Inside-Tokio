@@ -1,0 +1,47 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="2" value="Task A starts polling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="10" width="200" height="30" as="geometry"/>
+    </mxCell>
+    <!-- Budget steps -->
+    <mxCell id="3" value="Budget: 128" style="text;fontSize=11;fontStyle=1;align=left;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="55" width="90" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="rx.recv().await → Ready(msg1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="140" y="52" width="210" height="28" as="geometry"/>
+    </mxCell>
+    <mxCell id="5" value="Budget: 127" style="text;fontSize=11;fontStyle=1;align=left;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="370" y="55" width="90" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="Budget: 126" style="text;fontSize=11;fontStyle=1;align=left;fillColor=#d5e8d4;strokeColor=#82b366;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="95" width="90" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="7" value="rx.recv().await → Ready(msg2)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="140" y="92" width="210" height="28" as="geometry"/>
+    </mxCell>
+    <!-- ... -->
+    <mxCell id="8" value="..." style="text;fontSize=14;fontStyle=1;align=center;" vertex="1" parent="1">
+      <mxGeometry x="200" y="130" width="40" height="20" as="geometry"/>
+    </mxCell>
+    <!-- Budget: 1 -->
+    <mxCell id="9" value="Budget: 1" style="text;fontSize=11;fontStyle=1;align=left;fillColor=#fff2cc;strokeColor=#d6b656;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="165" width="90" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="rx.recv().await → Ready(msg127)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="140" y="162" width="220" height="28" as="geometry"/>
+    </mxCell>
+    <!-- Budget: 0 -->
+    <mxCell id="11" value="Budget: 0" style="text;fontSize=11;fontStyle=1;align=left;fillColor=#f8cecc;strokeColor=#b85450;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="205" width="90" height="22" as="geometry"/>
+    </mxCell>
+    <mxCell id="12" value="rx.recv().await → Ready(msg128)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="140" y="202" width="220" height="28" as="geometry"/>
+    </mxCell>
+    <!-- Forced yield -->
+    <mxCell id="13" value="rx.recv().await → Pending (forced)&#xa;← task yields to scheduler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="100" y="250" width="280" height="40" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

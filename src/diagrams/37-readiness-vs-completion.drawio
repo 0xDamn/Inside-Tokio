@@ -1,0 +1,57 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- Readiness-based -->
+    <mxCell id="2" value="Readiness-based (epoll)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="20" y="10" width="260" height="200" as="geometry"/>
+    </mxCell>
+    <mxCell id="3" value="1. Register interest in fd" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="35" y="40" width="230" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="4" value="2. Wait for &quot;readable&quot; event" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="35" y="75" width="230" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="5" value="3. Call read()&#xa;(might still return WouldBlock)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="35" y="110" width="230" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="6" value="4. Repeat" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="35" y="155" width="230" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Completion-based -->
+    <mxCell id="7" value="Completion-based (io_uring)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;verticalAlign=top;align=center;" vertex="1" parent="1">
+      <mxGeometry x="310" y="10" width="280" height="200" as="geometry"/>
+    </mxCell>
+    <mxCell id="8" value="1. Submit read op with buffer to kernel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="325" y="40" width="250" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="9" value="2. Kernel performs the read" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="325" y="75" width="250" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="10" value="3. Completion event with filled buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="1">
+      <mxGeometry x="325" y="110" width="250" height="25" as="geometry"/>
+    </mxCell>
+    <mxCell id="11" value="4. No WouldBlock — data already available" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="325" y="155" width="250" height="25" as="geometry"/>
+    </mxCell>
+    <!-- Arrows within each -->
+    <mxCell id="20" style="endArrow=classic;strokeColor=#6c8ebf;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="21" style="endArrow=classic;strokeColor=#6c8ebf;" edge="1" parent="1" source="4" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="22" style="endArrow=classic;strokeColor=#6c8ebf;" edge="1" parent="1" source="5" target="6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="23" style="endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="8" target="9">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="24" style="endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="9" target="10">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="25" style="endArrow=classic;strokeColor=#82b366;" edge="1" parent="1" source="10" target="11">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

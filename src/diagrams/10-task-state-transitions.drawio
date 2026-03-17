@@ -1,0 +1,58 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <!-- spawn label -->
+    <mxCell id="2" value="spawn" style="text;fontSize=12;fontStyle=2;align=center;" vertex="1" parent="1">
+      <mxGeometry x="250" y="10" width="60" height="20" as="geometry"/>
+    </mxCell>
+    <!-- NOTIFIED (top) -->
+    <mxCell id="3" value="NOTIFIED&#xa;(in run queue)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="210" y="40" width="140" height="50" as="geometry"/>
+    </mxCell>
+    <!-- Arrow spawn -> NOTIFIED -->
+    <mxCell id="4" style="endArrow=classic;strokeColor=#333333;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- RUNNING -->
+    <mxCell id="5" value="RUNNING&#xa;(being polled)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="210" y="130" width="140" height="50" as="geometry"/>
+    </mxCell>
+    <!-- NOTIFIED -> RUNNING -->
+    <mxCell id="6" value="transition_to_running()" style="endArrow=classic;strokeColor=#333333;fontSize=10;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="3" target="5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- IDLE -->
+    <mxCell id="7" value="IDLE&#xa;(pending)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="60" y="230" width="120" height="50" as="geometry"/>
+    </mxCell>
+    <!-- COMPLETE -->
+    <mxCell id="8" value="COMPLETE&#xa;(done)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="220" y="230" width="120" height="50" as="geometry"/>
+    </mxCell>
+    <!-- CANCELLED -->
+    <mxCell id="9" value="CANCELLED&#xa;(aborted)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="380" y="230" width="120" height="50" as="geometry"/>
+    </mxCell>
+    <!-- RUNNING -> IDLE -->
+    <mxCell id="10" style="endArrow=classic;strokeColor=#333333;exitX=0;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- RUNNING -> COMPLETE -->
+    <mxCell id="11" style="endArrow=classic;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="8">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- RUNNING -> CANCELLED -->
+    <mxCell id="12" style="endArrow=classic;strokeColor=#333333;exitX=1;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="5" target="9">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <!-- NOTIFIED (bottom) -->
+    <mxCell id="13" value="NOTIFIED&#xa;(re-queued)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+      <mxGeometry x="50" y="340" width="140" height="50" as="geometry"/>
+    </mxCell>
+    <!-- IDLE -> NOTIFIED (bottom) -->
+    <mxCell id="14" value="wake()" style="endArrow=classic;strokeColor=#333333;fontSize=10;" edge="1" parent="1" source="7" target="13">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>
